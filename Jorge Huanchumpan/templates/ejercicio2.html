@@ -1,0 +1,45 @@
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 2</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="contenedor">
+    <h1>FORMULARIO DE NOMBRES</h1>
+<br>
+<h3>DESARROLLO EJERCICIO 2</h3>
+<h3>FOMULARIO INDICA QUE NOMBRE TIENE MAS CARACTERES </h3>
+<br>
+     
+    <form action="/ejercicio2" method="POST">
+        <label>Ingresa nombre 1:</label>
+        <input type="nombre" name="nombre1" required>
+        <br><br>
+        <label>Ingresa nombre 2:   </label>
+        <input type="nombre" name="nombre2" required>
+        <br><br>
+        <label>Ingresa nombre 3:   </label>
+        <input type="nombre" name="nombre3" required>
+        <br><br>
+        
+
+<button type="submit" class="btn">Calcular</button>
+    </form>
+
+    {% if resultadonombre %}
+    <div>
+
+        <br>
+        <p>Los nombres fueron: </p>
+        <p>Nombre 1 fue:  {{ nombre1 }}</p>
+        <p>Nombre 2 fue:  {{ nombre2 }}</p>
+        <p>Nombre 3 fue:  {{ nombre3 }}</p>
+        <p>El nombre con más caracteres fue: {{ resultadonombre }}</p>
+        <br>
+
+    </div>
+    {% endif %}
+</div>
+</body>
+</html>

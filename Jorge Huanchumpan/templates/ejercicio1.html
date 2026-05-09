@@ -1,0 +1,54 @@
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 1</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="contenedor">
+    <h1>FORMULARIO DE NOTAS</h1>
+    <br>
+    <h3>DESARROLLO EJERCICIO 2</h3>
+    <h3>Aprobado, Si su nota es Mayor o igual a 4.0</h3>
+    <h3>Aprobado, Si su Asistencia es mayor o igual a un 75% </h3>
+    <br>
+     
+    <form action="/ejercicio1" method="POST">
+
+        <label>Ingresa la Nota 1: </label>
+        <input type="number" name="numero1" required>
+        <br><br>
+
+        <label>Ingresa la Nota 2:   </label>
+        <input type="number" name="numero2" required>
+        <br><br>
+
+        <label>Ingresa la Nota 3:   </label>
+        <input type="number" name="numero3" required>
+        <br><br>
+        
+        <label>Ingrese su Asistencia: </label>
+        <input type="number" name="asistencia" required>
+        <br><br>
+
+<button type="submit" class="btn">Calcular</button>
+    </form>
+
+    {% if resultado %}
+    <div>
+
+        <br>
+        <h4>Resumen de Notas</h4>
+        <p>Nota 1 fue:  {{ numero1 }}</p>
+        <p>Nota 2 fue:  {{ numero2 }}</p>
+        <p>Nota 3 fue:  {{ numero3 }}</p>
+        
+        <h3>{{ final }} </h3>
+        <h3>Asistencia: {{ asistencia }} %</h3>
+        <h3>Promedio Final: {{ resultado }} </h3>
+        <br>
+    </div>
+    {% endif %}
+</div>
+</body>
+</html>
